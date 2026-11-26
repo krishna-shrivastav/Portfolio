@@ -762,7 +762,7 @@
 
     <header>
         <nav>
-            <div class="logo">KRISan</div>
+            <div class="logo">KRISHNA</div>
             <div class="nav-links">
                 <a href="#education">Education</a>
                 <a href="#skills">Skills</a>
@@ -1076,6 +1076,7 @@
         </div>
 
     </div>
+    
 </section>
 
 
@@ -1091,6 +1092,7 @@
                         <li>C / C++ </li>
                         <li>HTML & CSS </li>
                         <li>Data Structures & Algorithms </li>
+                        <li>React (basic)</li>
                     </ul>
                 </div>
                 <div class="skill-category">
@@ -1163,20 +1165,363 @@
 }</style>
 
 
-<div class="skill-category">
-    <h4><i class="fas fa-chalkboard-teacher"></i> Workshop & Leadership</h4>
 
-    <ul class="skill-list">
-        <li>Technical Workshop Facilitation</li>
-        <li>Public Speaking & Presentation</li>
-        <li>Student Mentoring</li>
-        <li>Event Planning & Coordination</li>
-    </ul>
-     <a href="#workshops" class="skill-btn">
-        View My Workshops
-        <i class="fas fa-arrow-right"></i>
-    </a>
-</div>  
+
+
+
+
+
+
+<style>
+
+/* LEADERSHIP MARQUEE */
+
+.leadership-marquee-section {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 4%,
+        black 96%,
+        transparent
+    );
+
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 4%,
+        black 96%,
+        transparent
+    );
+}
+
+/* MOVING TRACK */
+
+.leadership-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: leadershipScroll 28s linear infinite;
+    will-change: transform;
+}
+
+/* TWO CARDS TOGETHER */
+
+.leadership-group {
+    display: flex;
+    flex-shrink: 0;
+    gap: 22px;
+    width: 80vw;
+    padding-right: 22px;
+    box-sizing: border-box;
+}
+
+/* CARD DESIGN */
+
+.leadership-group .leadership-card {
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 28px;
+    border-radius: 17px;
+
+    background: linear-gradient(
+        135deg,
+        #1e293b,
+        #172b45
+    );
+
+    border: 1px solid rgba(100, 116, 139, 0.3);
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.leadership-group .leadership-card:hover {
+    border-color: rgba(34, 211, 238, 0.5);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* HEADINGS */
+
+.leadership-card h3 {
+    color: #22d3ee;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.leadership-card h3 i {
+    margin-right: 7px;
+}
+
+/* LIST */
+
+.leadership-card ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 25px;
+}
+
+.leadership-card ul li {
+    color: #a9bedb;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    padding-left: 16px;
+    position: relative;
+}
+
+.leadership-card ul li::before {
+    content: "▹";
+    color: #22d3ee;
+    position: absolute;
+    left: 0;
+}
+
+/* TEAM SPRINT HEADER */
+
+.sprint-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.sprint-header img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.sprint-badge {
+    padding: 7px 13px;
+    border-radius: 30px;
+    color: #22d3ee;
+    background: rgba(34, 211, 238, 0.1);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.sprint-tagline {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+/* BUTTONS */
+
+.leadership-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 13px 22px;
+    border-radius: 40px;
+
+    background: linear-gradient(120deg, #06b6d4, #0891b2);
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.sprint-btn {
+    background: linear-gradient(120deg, #6366f1, #0891b2);
+}
+
+.leadership-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(34,211,238,0.25);
+}
+
+/* CONTINUOUS RIGHT-TO-LEFT MOVEMENT */
+
+@keyframes leadershipScroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* PAUSE ON HOVER */
+
+.leadership-marquee-section:hover
+.leadership-marquee-track {
+    animation-play-state: paused;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .leadership-group {
+        width: 100vw;
+        flex-direction: column;
+        padding: 0 15px;
+        gap: 15px;
+    }
+
+    .leadership-group .leadership-card {
+        width: 100%;
+        flex: none;
+    }
+
+    .leadership-marquee-track {
+        animation-duration: 35s;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .leadership-marquee-track {
+        animation: none;
+    }
+}
+
+</style>
+
+
+
+
+<section class="leadership-marquee-section">
+
+    <div class="leadership-marquee-track">
+
+        <!-- FIRST GROUP -->
+        <div class="leadership-group">
+
+            <!-- WORKSHOP CARD -->
+            <div class="leadership-card">
+
+                <h3>
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    Workshop & Leadership
+                </h3>
+
+                <ul>
+                    <li>Technical Workshop Facilitation</li>
+                    <li>Public Speaking & Presentation</li>
+                    <li>Student Mentoring</li>
+                    <li>Event Planning & Coordination</li>
+                </ul>
+
+                <a href="#workshops" class="leadership-btn">
+                    View My Workshops
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- TEAM SPRINT CARD -->
+            <div class="leadership-card sprint-card">
+
+                
+
+                <h3>
+                    <i class="fas fa-rocket"></i>
+                    Team Sprint
+                </h3>
+
+                <p class="sprint-tagline">
+                    Learn. Build. Innovate.
+                </p>
+
+                <ul>
+                    <li>Founded and leading a student-driven initiative</li>
+                    <li>Building a community around technology and innovation</li>
+                    <li>Organizing workshops, hackathons and technical events</li>
+                    <li>Empowering students through practical learning</li>
+                </ul>
+
+                <a href="https://teamsprint.swadrive.in"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="leadership-btn sprint-btn">
+
+                    Explore Team Sprint
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- SECOND GROUP: DUPLICATE FOR INFINITE LOOP -->
+        <div class="leadership-group" aria-hidden="true">
+
+            <div class="leadership-card">
+
+                <h3>
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    Workshop & Leadership
+                </h3>
+
+                <ul>
+                    <li>Technical Workshop Facilitation</li>
+                    <li>Public Speaking & Presentation</li>
+                    <li>Student Mentoring</li>
+                    <li>Event Planning & Coordination</li>
+                </ul>
+
+                <a href="#workshops" class="leadership-btn" tabindex="-1">
+                    View My Workshops
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="leadership-card sprint-card">
+
+              
+
+                <h3>
+                    <i class="fas fa-rocket"></i>
+                    Team Sprint
+                </h3>
+
+                <p class="sprint-tagline">
+                    Learn. Build. Innovate.
+                </p>
+
+                <ul>
+                    <li>Founded and leading a student-driven initiative</li>
+                    <li>Building a community around technology and innovation</li>
+                    <li>Organizing workshops, hackathons and technical events</li>
+                    <li>Empowering students through practical learning</li>
+                </ul>
+
+                <a href="https://teamsprint.swadrive.in"
+                   class="leadership-btn sprint-btn"
+                   tabindex="-1">
+
+                    Explore Team Sprint
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
 
 
         <section id="projects" class="section-spacing">
@@ -1222,6 +1567,28 @@
                         <span class="tag">ML</span>
                     </div>
                 </a>
+
+
+                <a href="https://krishna-shrivastav.github.io/SpaceRelics/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="project-card">
+
+    <h3>SPACE RELICS–Interactive Space Exploration Museum</h3>
+
+    <p>
+        An interactive space heritage museum exploring historic spacecraft etc.
+    </p>
+
+    <div class="tags">
+        <span class="tag">Space Exploration</span>
+        <span class="tag">3D Visualization</span>
+        <span class="tag">NASA Data</span>
+        <span class="tag">Interactive Learning</span>
+    </div>
+
+</a>
+
 
                 <a href="https://krishna-shrivastav.github.io/Air-Draw/" target="_blank" rel="noopener noreferrer" class="project-card">
                     <h3>AirDraw</h3>
@@ -1635,6 +2002,114 @@
 </div>
 
 
+
+
+
+<div class="workshop-card">
+    <img src="Portfolio Development 3.0 Workshop.webp" alt="Engineering Students Induction Program">
+
+    <div class="workshop-content">
+        <h3>Portfolio Development Workshop 3.0</h3>
+
+        <p>
+                  Conducted a hands-on workshop to help students build professional portfolios, GitHub profiles, resumes, and LinkedIn profiles.
+        </p>
+
+        <div class="workshop-meta">
+            <span><i class="fas fa-users"></i> (50+students)</span>
+            <span><i class="fas fa-map-marker-alt"></i> KIPM</span>
+        </div>
+
+        <button onclick="openGallery([
+            'workshopimg/pw1.jfif',
+            'workshopimg/pw5.jfif',
+            'workshopimg/pw3.jfif',
+            'workshopimg/pw4.jfif',
+            'workshopimg/pw2.jfif',
+            'workshopimg/pw6.jfif'
+        ])">
+            <i class="fas fa-images"></i> View Gallery
+        </button>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+<div class="workshop-card">
+    <img src="SM.webp" alt="Portfolio Development Workshop at Success Mantra">
+
+    <div class="workshop-content">
+        <h3>Portfolio Development Workshop at Success Mantra, Gorakhpur</h3>
+
+        <p>
+            Successfully conducted a hands-on Portfolio Development Workshop
+            for Success Mantra students, helping young learners build their
+            own portfolio websites using HTML & CSS.
+        </p>
+
+        <div class="workshop-meta">
+            <span><i class="fas fa-users"></i> Success Mantra Students</span>
+            <span><i class="fas fa-map-marker-alt"></i> Success Mantra</span>
+        </div>
+
+        <button onclick="openGallery([
+            'workshopimg/s1.jfif',
+            'workshopimg/s2.jfif',
+            'workshopimg/s3.jfif',
+            'workshopimg/s4.jfif',
+            'workshopimg/s5.jfif'
+            
+        ])">
+            <i class="fas fa-images"></i> View Gallery
+        </button>
+    </div>
+</div>
+
+
+
+<div class="workshop-card">
+    <img src="Build Sprint Robotics & IoT Workshop.webp" alt="Build Sprint Robotics and IoT Workshop">
+
+    <div class="workshop-content">
+        <h3>Build Sprint: Robotics & IoT Workshop</h3>
+
+        <p>
+           Successfully conducted a hands-on Robotics & IoT Workshop for St. Ishvi Public School students, introducing Arduino, sensors, basic electronics, and practical robotics activities.
+        </p>
+
+        <div class="workshop-meta">
+            <span>
+                <i class="fas fa-users"></i>
+                St. Ishvi Public School Students
+            </span>
+
+            <span>
+                <i class="fas fa-map-marker-alt"></i>
+                KIPM Innovators Foundation, GIDA, Gorakhpur
+            </span>
+        </div>
+
+        <button onclick="openGallery([
+            'workshopimg/si1.jfif',
+            'workshopimg/si2.jfif',
+            'workshopimg/si3.jfif',
+            'workshopimg/si4.jfif',
+            'workshopimg/si5.jfif',
+            'workshopimg/si6.jfif'
+        ])">
+            <i class="fas fa-images"></i> View Gallery
+        </button>
+    </div>
+</div>
+
+
+
+
     </div>
 
 </section>
@@ -1842,6 +2317,15 @@ function closeGallery(){
             <p>Had the honour of personally sharing the Story, Vision, and Work behind SwaDrive with her at Startup Samvaad 3.0, AKTU, Lucknow.</p>
         </div>
 
+
+<div class="achievement-card">
+    <img src="achievements/RB.jfif" alt="Poorvanchal Startup Samvaad 2026">
+    <h3>Startup Selected for Startup Expo at Poorvanchal Startup Samvaad 2026</h3>
+    <p>SwaDrive was selected for the Startup Expo organized by Innovation Hub & PRSU. We had the privilege of presenting innovation before the Hon’ble Governor of Uttar Pradesh, Smt. Anandiben Patel Ji</p>
+</div>
+
+
+
         <div class="achievement-card">
             <img src="achievements/i.jpg" alt="Achievement">
             <h3>Received an Award of Appreciation from the Chairman & Others</h3>
@@ -1855,6 +2339,22 @@ function closeGallery(){
                 <p>Represented and showcased startup at AI Summit 2026.</p>
             </div>
         </div>
+
+
+<div class="achievement-card">
+    <img src="achievements/iitbhu.jfif" alt="Bharat Innovation Conclave 2.0">
+    <h3>Attended Bharat Innovation Conclave 2.0 at Banaras Hindu University (BHU)</h3>
+    <p>Had the opportunity to interact with Prof. Ajit Kumar Chaturvedi, Vice-Chancellor of BHU, and exchange valuable perspectives.</p>
+</div>
+
+
+
+<div class="achievement-card">
+    <img src="achievements/quiz.jfif" alt="Quiz Competition Achievement">
+    <h3>Secured 2nd Position in Quiz Competition Organized by IEEE Student Branch KIPM-CET</h3>
+    <p>Recognized for securing 2nd position in the quiz competition, celebrating continuous learning, analytical thinking, and knowledge.</p>
+</div>
+
 
         <div class="achievement-card">
             <img src="achievements/digi.jpg" alt="Achievement">
@@ -1921,6 +2421,546 @@ function closeGallery(){
     </div>
 
 </section>
+
+
+<style>
+    
+.featured-news {
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 25px;
+}
+
+.featured-news h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.featured-news p {
+    color: #888;
+    margin-bottom: 22px;
+}
+
+.news-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.news-links a {
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    color: inherit;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.news-links a:hover {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+
+/* FEATURED NEWS SECTION */
+
+.featured-news {
+    padding: 35px 0;
+    text-align: center;
+    overflow: hidden;
+}
+
+.featured-news h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.featured-news p {
+    color: #94a3b8;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* MARQUEE */
+
+.news-marquee {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 8%,
+        black 92%,
+        transparent
+    );
+
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 8%,
+        black 92%,
+        transparent
+    );
+}
+
+.news-track {
+    display: flex;
+    width: max-content;
+    gap: 12px;
+    animation: newsScroll 28s linear infinite;
+}
+
+.news-marquee:hover .news-track {
+    animation-play-state: paused;
+}
+
+@keyframes newsScroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* NEWS BUTTONS */
+
+.news-item {
+    flex-shrink: 0;
+    padding: 13px 23px;
+    border: 1px solid #64748b;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.03);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.news-item:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+    transform: translateY(-3px);
+}
+
+/* IMAGE POPUP */
+
+.news-modal {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.news-modal.active {
+    display: flex;
+}
+
+.news-modal-content {
+    position: relative;
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+.news-modal-content img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+}
+
+.news-close {
+    position: absolute;
+    top: -38px;
+    right: 0;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+.news-close:hover {
+    color: #60a5fa;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 600px) {
+    .featured-news h2 {
+        font-size: 22px;
+    }
+
+    .featured-news p {
+        font-size: 13px;
+        padding: 0 15px;
+    }
+
+    .news-item {
+        padding: 11px 17px;
+        font-size: 13px;
+    }
+
+    .news-track {
+        animation-duration: 22s;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .news-track {
+        animation: none;
+    }
+}
+
+
+
+
+
+/* ==============================
+   FEATURED IN NEWS - PREMIUM UI
+================================ */
+
+.featured-news {
+    position: relative;
+    width: 100%;
+    padding: 55px 0 65px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.featured-news h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.featured-news p {
+    color: #a5b4cf;
+    font-size: 15px;
+    margin-bottom: 32px;
+    line-height: 1.7;
+}
+
+/* MARQUEE CONTAINER */
+
+.news-marquee {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 7%,
+        black 93%,
+        transparent
+    );
+
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 7%,
+        black 93%,
+        transparent
+    );
+}
+
+/* SCROLLING TRACK */
+
+.news-track {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: max-content;
+    padding: 12px 0;
+
+    animation: newsScroll 35s linear infinite;
+    will-change: transform;
+}
+
+.news-marquee:hover .news-track {
+    animation-play-state: paused;
+}
+
+@keyframes newsScroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* PREMIUM NEWS BUTTONS */
+
+.news-item {
+    position: relative;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-width: 145px;
+    padding: 15px 25px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(30, 41, 70, 0.85),
+        rgba(15, 23, 42, 0.95)
+    );
+
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 12px;
+
+    color: #eaf1ff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* HOVER EFFECT */
+
+.news-item:hover {
+    transform: translateY(-5px) scale(1.04);
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #4338ca
+    );
+
+    border-color: rgba(96, 165, 250, 0.8);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 8px 25px rgba(37, 99, 235, 0.3),
+        0 0 15px rgba(59, 130, 246, 0.15);
+}
+
+/* IMAGE POPUP */
+
+.news-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    background: rgba(2, 6, 23, 0.94);
+    backdrop-filter: blur(12px);
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+}
+
+.news-modal.active {
+    display: flex;
+    animation: modalFade 0.25s ease;
+}
+
+@keyframes modalFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.news-modal-content {
+    position: relative;
+    max-width: 950px;
+    width: 100%;
+    text-align: center;
+}
+
+.news-modal-content img {
+    display: block;
+    margin: auto;
+
+    max-width: 100%;
+    max-height: 85vh;
+
+    object-fit: contain;
+    border-radius: 14px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow: 0 15px 60px rgba(0,0,0,0.5);
+}
+
+.news-close {
+    position: absolute;
+    top: -42px;
+    right: 0;
+
+    width: 38px;
+    height: 38px;
+
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.news-close:hover {
+    background: #2563eb;
+    transform: rotate(90deg);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .featured-news {
+        padding: 40px 0 45px;
+    }
+
+    .featured-news h2 {
+        font-size: 23px;
+    }
+
+    .featured-news p {
+        font-size: 13px;
+        padding: 0 18px;
+    }
+
+    .news-track {
+        gap: 12px;
+        animation-duration: 28s;
+    }
+
+    .news-item {
+        min-width: 125px;
+        padding: 12px 17px;
+        font-size: 13px;
+        border-radius: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .news-track {
+        animation: none;
+    }
+}
+
+</style>
+
+<!-- FEATURED IN NEWS -->
+<section class="featured-news">
+    <h2>Featured In News</h2>
+    <p>Our journey and innovations have been recognized by leading media platforms.</p>
+
+    <div class="news-marquee">
+        <div class="news-track">
+
+            <!-- Original Items -->
+            <button class="news-item" data-image="achievements/news/DD.jpg">
+                📺 DD News
+            </button>
+
+            <button class="news-item" data-image="achievements/news/dainikbhaskar.jfif">
+                📰 Dainik Bhaskar
+            </button>
+
+            <button class="news-item" data-image="achievements/news/uptak.jfif">
+                📺 UP Tak
+            </button>
+
+            <button class="news-item" data-image="achievements/news/adhunik.jfif">
+                📰 Adhunik Samachar
+            </button>
+
+            <button class="news-item" data-image="achievements/news/tv9.jfif">
+                📺 TV9
+            </button>
+
+            <button class="news-item" data-image="achievements/news/amarujala.png">
+                📰 Amar Ujala
+            </button>
+
+            <!-- Duplicate Items for Seamless Scrolling -->
+            <button class="news-item" data-image="achievements/news/DD.jpg">
+                📺 DD News
+            </button>
+
+              <button class="news-item" data-image="achievements/news/dainikbhaskar.jfif">
+                📰 Dainik Bhaskar
+            </button>
+
+          <button class="news-item" data-image="achievements/news/uptak.jfif">
+                📺 UP Tak
+            </button>
+
+           <button class="news-item" data-image="achievements/news/adhunik.jfif">
+                📰 Adhunik Samachar
+            </button>
+
+          <button class="news-item" data-image="achievements/news/tv9.jfif">
+                📺 TV9
+            </button>
+
+           <button class="news-item" data-image="achievements/news/amarujala.png">
+                📰 Amar Ujala
+            </button>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- NEWS IMAGE POPUP -->
+<div class="news-modal" id="newsModal">
+    <div class="news-modal-content">
+
+        <button class="news-close" id="newsClose">&times;</button>
+
+        <img src="" id="newsPreview" alt="Media Coverage">
+
+    </div>
+</div>
+
 
 
 <style>/* Hide achievements after first 6 */
@@ -2415,6 +3455,52 @@ function toggleCertificates(){
     btn.innerHTML = expanded ? "View Less" : "View More";
 }
 
+
+// NEWS IMAGE POPUP
+
+const newsItems = document.querySelectorAll(".news-item");
+const newsModal = document.getElementById("newsModal");
+const newsPreview = document.getElementById("newsPreview");
+const newsClose = document.getElementById("newsClose");
+
+newsItems.forEach(item => {
+    item.addEventListener("click", () => {
+
+        const imagePath = item.getAttribute("data-image");
+
+        newsPreview.src = imagePath;
+        newsPreview.alt = item.textContent.trim() + " Coverage";
+
+        newsModal.classList.add("active");
+
+    });
+});
+
+// CLOSE BUTTON
+
+newsClose.addEventListener("click", () => {
+    newsModal.classList.remove("active");
+    newsPreview.src = "";
+});
+
+// CLOSE WHEN CLICKING OUTSIDE IMAGE
+
+newsModal.addEventListener("click", (e) => {
+    if (e.target === newsModal) {
+        newsModal.classList.remove("active");
+        newsPreview.src = "";
+    }
+});
+
+// ESCAPE KEY
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        newsModal.classList.remove("active");
+        newsPreview.src = "";
+    }
+});
+
 </script>
 
 <section id="resume" class="section-spacing">
@@ -2758,7 +3844,7 @@ Send Message
 
     <footer>
         <div class="container">
-            <p>MADE With ❤️ by KRISan</p>
+            <p>MADE With ❤️ by KRISHNA</p>
         </div>
     </footer>
 </body>
